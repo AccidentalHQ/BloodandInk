@@ -1,0 +1,12 @@
+<nav class="main-nav" aria-label="Primary navigation">
+  <a href="{{ '/entries/' | relative_url }}"
+     {% if page.url contains '/entries' %}class="active"{% endif %}>Entries</a>
+  <a href="{{ '/bloodline/' | relative_url }}"
+     {% if page.url contains '/bloodline' %}class="active"{% endif %}>The Bloodline</a>
+  <a href="{{ '/mechanics/' | relative_url }}"
+     {% if page.url contains '/mechanics' %}class="active"{% endif %}>Mechanics</a>
+  <a href="{{ '/bestiary/' | relative_url }}"
+     {% if page.url contains '/bestiary' %}class="active"{% endif %}>Bestiary</a>
+  <a href="{{ '/about/' | relative_url }}"
+     {% if page.url contains '/about' %}class="active"{% endif %}>About</a>
+</nav>

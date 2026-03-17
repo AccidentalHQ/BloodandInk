@@ -1,0 +1,38 @@
+title: Blood and Ink
+tagline: "Observations of an Empty King — on survival, blood, and the patience required of eternity"
+description: "A vampire's journal of survival, blood, and the patience required of eternity."
+author: bloodandink
+
+url: "https://bloodandink.co"
+baseurl: ""
+
+# Build
+markdown: kramdown
+highlighter: rouge
+permalink: /entries/:title/
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Plugins (GitHub Pages whitelist only)
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Feed
+feed:
+  path: feed.xml
+
+# Sass
+sass:
+  style: compressed
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - HOWTO.md
+  - README.md
+  - .github
+  - vendor

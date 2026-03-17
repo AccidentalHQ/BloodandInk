@@ -1,0 +1,36 @@
+---
+layout: default
+---
+
+<article class="post">
+
+  <header class="post-header">
+    {% if page.entry_number %}
+    <span class="entry-number">Entry {{ page.entry_number }} &mdash; {{ page.title }}</span>
+    {% endif %}
+    <hr class="gold-rule">
+    {% if page.in_game_date %}
+    <span class="entry-date">{{ page.in_game_date }}</span>
+    {% endif %}
+    <h1 class="entry-title">{{ page.title }}</h1>
+  </header>
+
+  <div class="entry-body">
+    {{ content }}
+  </div>
+
+  <nav class="post-nav">
+    <span>
+      {% if page.previous.url %}
+      <a href="{{ page.previous.url | relative_url }}">&larr; {% if page.previous.entry_number %}Entry {{ page.previous.entry_number }}{% else %}{{ page.previous.title }}{% endif %}</a>
+      {% endif %}
+    </span>
+    <a href="{{ '/entries/' | relative_url }}">All Entries</a>
+    <span>
+      {% if page.next.url %}
+      <a href="{{ page.next.url | relative_url }}">{% if page.next.entry_number %}Entry {{ page.next.entry_number }}{% else %}{{ page.next.title }}{% endif %} &rarr;</a>
+      {% endif %}
+    </span>
+  </nav>
+
+</article>

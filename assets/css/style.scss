@@ -1,0 +1,462 @@
+---
+---
+
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root {
+  --bg:          #0e0d0b;
+  --bg-raised:   #131210;
+  --text:        #b8ae9a;
+  --text-dim:    #7a7268;
+  --heading:     #e8dcc8;
+
+  --gold:        rgba(180, 150, 80, 0.50);
+  --gold-solid:  #b49650;
+  --gold-dim:    rgba(180, 150, 80, 0.15);
+  --gold-bright: rgba(180, 150, 80, 0.85);
+
+  --max-width: 740px;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22.5px;
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+p { margin-bottom: 1.4em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--gold-solid);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+ul, ol { padding-left: 1.5em; }
+li { margin-bottom: 0.4em; }
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+h1, h2, h3, h4 {
+  font-family: 'IM Fell English', Georgia, serif;
+  color: var(--heading);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem;   margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+h4 { font-size: 1rem;   margin-bottom: 0.4rem; }
+
+/* =========================================================
+   HORIZONTAL RULES
+   ========================================================= */
+hr,
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 2.25rem 0;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header {
+  border-bottom: 1px solid var(--gold-dim);
+  padding: 1.75rem 2rem 0;
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.brand:hover { text-decoration: none; }
+
+.wax-seal {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.site-name {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--heading);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.main-nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 2rem;
+  padding: 1.25rem 2rem 1.25rem 0;
+}
+
+.main-nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+  text-decoration: none;
+}
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+main {
+  flex: 1;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 6rem;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+.page-header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-solid);
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+/* =========================================================
+   POST HEADER
+   ========================================================= */
+.post-header {
+  margin-bottom: 2.5rem;
+}
+
+.entry-number {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-solid);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.entry-date {
+  font-style: italic;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.entry-title {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   ENTRY BODY & DROP CAP
+   ========================================================= */
+.entry-body {
+  font-size: 1rem;
+}
+
+.entry-body > p:first-of-type::first-letter {
+  font-family: 'IM Fell English', serif;
+  font-size: 4.4em;
+  line-height: 0.80;
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  color: var(--heading);
+}
+
+/* =========================================================
+   OOC BLOCK
+   ========================================================= */
+.ooc {
+  position: relative;
+  margin-top: 3.5rem;
+  border-left: 2px solid var(--gold-dim);
+  padding: 1.25rem 1.75rem;
+  background: rgba(180, 150, 80, 0.025);
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.ooc::before {
+  content: "Out of Character";
+  display: block;
+  font-family: 'IM Fell English', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-solid);
+  margin-bottom: 1rem;
+}
+
+/* The decorative rules flanking the OOC label */
+.ooc::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--gold-dim);
+  margin-bottom: 1rem;
+  margin-top: -0.75rem;
+}
+
+.ooc p { margin-bottom: 0.9em; }
+.ooc p:last-child { margin-bottom: 0; }
+
+.ooc strong {
+  color: var(--gold-solid);
+  font-weight: 400;
+  font-family: 'IM Fell English', serif;
+}
+
+.ooc code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.82em;
+  color: var(--text-dim);
+  background: rgba(180, 150, 80, 0.07);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   POST NAV
+   ========================================================= */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3.5rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gold-dim);
+}
+
+.post-nav span { min-width: 8rem; }
+.post-nav span:last-child { text-align: right; }
+
+/* =========================================================
+   ENTRY INDEX LIST
+   ========================================================= */
+.entry-list {
+  list-style: none;
+  padding: 0;
+}
+
+.entry-list li {
+  border-bottom: 1px solid var(--gold-dim);
+  padding: 1.4rem 0;
+}
+
+.entry-list li:first-child {
+  border-top: 1px solid var(--gold-dim);
+}
+
+.entry-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.entry-num {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-solid);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.entry-link {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.1rem;
+  color: var(--heading);
+  transition: color 0.2s;
+}
+
+.entry-link:hover {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+.entry-date-small {
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-left: auto;
+}
+
+.entry-excerpt {
+  font-size: 0.91rem;
+  color: var(--text-dim);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   HOMEPAGE INTRO
+   ========================================================= */
+.home-intro {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--gold-dim);
+}
+
+/* =========================================================
+   CALLOUT
+   ========================================================= */
+.callout {
+  border-left: 2px solid var(--gold);
+  padding: 0.9rem 1.5rem;
+  margin: 1.5rem 0;
+  background: rgba(180, 150, 80, 0.04);
+  font-size: 0.91rem;
+  color: var(--text-dim);
+}
+
+.callout p { margin-bottom: 0.5em; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+}
+
+th {
+  text-align: left;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--gold);
+  font-family: 'IM Fell English', serif;
+  color: var(--heading);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--gold-dim);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+tr:last-child td { border-bottom: none; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--gold-dim);
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.site-footer p {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  margin: 0;
+  font-style: italic;
+}
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+.gold   { color: var(--gold-solid); }
+.dim    { color: var(--text-dim); }
+.small  { font-size: 0.85rem; }
+.italic { font-style: italic; }
+.center { text-align: center; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+  html { font-size: 20px; }
+
+  .site-header { padding: 1.25rem 1.25rem 0; }
+  .main-nav    { padding-left: 0; gap: 0.25rem 1.5rem; }
+  main         { padding: 2.5rem 1.25rem 5rem; }
+
+  .entry-date-small { margin-left: 0; width: 100%; }
+  .post-nav { font-size: 0.78rem; }
+}
